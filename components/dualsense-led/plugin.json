@@ -1,0 +1,17 @@
+{
+    "id": "dualsense-led",
+    "kind": "component",
+    "name": "DualSense LED",
+    "summary": "Match a DualSense lightbar to your system accent color",
+    "icon": "sports_esports",
+    "version": "1.0.0",
+    "provides": "modules/dualsense-led",
+    "choices": {
+        "title": "DualSense lightbar",
+        "run": "choices.sh"
+    },
+    "parts": {
+        "panel": "Panel.qml"
+    },
+    "families": []
+}

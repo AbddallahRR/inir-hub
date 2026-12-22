@@ -1,0 +1,22 @@
+{
+    "$schema": "../../schema/hub.schema.json",
+    "version": "1.0.0",
+    "summary": "Match a DualSense lightbar to your system accent color",
+    "description": "While enabled, syncs the connected DualSense/DualSense Edge lightbar to the current iNiR accent color. Talks to the controller over hidraw (no dualsensectl, no sudo); works for the active local session via uaccess.",
+    "authors": [
+        "AbddallahRR"
+    ],
+    "license": "MIT",
+    "tags": [
+        "controller",
+        "dualsense",
+        "led"
+    ],
+    "permissions": [
+        "process",
+        "files"
+    ],
+    "minInir": "2.33.0",
+    "provides": "modules/dualsense-led",
+    "preview": "preview.png"
+}
