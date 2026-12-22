@@ -81,7 +81,6 @@
   "Allow NSFW content (requires Wallhaven API key)": "Allow NSFW content (requires Wallhaven API key)",
   "Allow opening sidebars by interacting with screen corners": "Allow opening sidebars by interacting with screen corners",
   "Allows you to open sidebars by clicking or hovering screen corners regardless of bar position": "Allows you to open sidebars by clicking or hovering screen corners regardless of bar position",
-  "Already bound to:": "Already bound to:",
   "Also unlock keyring": "Also unlock keyring",
   "Alt+Tab preset": "Alt+Tab preset",
   "Alt-Tab Switcher": "Alt-Tab Switcher",
@@ -2014,7 +2013,7 @@
   "Searching networks…": "Searching networks…",
   "Secondary accents, surfaces, borders and status colors": "Secondary accents, surfaces, borders and status colors",
   "Selected zone: %1": "Selected zone: %1",
-  "Set a city name or coordinates for precise location. Leave empty to auto-detect from IP. Weather from wttr.in with Open-Meteo fallback; air quality from Open-Meteo.": "Set a city name or coordinates for precise location. Leave empty to auto-detect from IP. Weather from wttr.in with Open-Meteo fallback; air quality from Open-Meteo.",
+  "Set a city name or coordinates for precise location. Leave empty to auto-detect from IP. Weather from Open-Meteo with wttr.in fallback; air quality from Open-Meteo.": "Set a city name or coordinates for precise location. Leave empty to auto-detect from IP. Weather from Open-Meteo with wttr.in fallback; air quality from Open-Meteo.",
   "She runs across the desktop, bonks widgets and rattles the bar": "She runs across the desktop, bonks widgets and rattles the bar",
   "Shell configuration changes show a typed preview and require approval. Search appears only when the selected provider supports it.": "Shell configuration changes show a typed preview and require approval. Search appears only when the selected provider supports it.",
   "Shell update": "Shell update",
@@ -3163,5 +3162,11 @@
   "Editorial cutout with layered colour and a photographic reveal.": "Editorial cutout with layered colour and a photographic reveal.",
   "Moving photographic crops carry the new image across the screen.": "Moving photographic crops carry the new image across the screen.",
   "A subtle fluid distortion blends both wallpapers.": "A subtle fluid distortion blends both wallpapers.",
-  "Movable": "Movable"
+  "Movable": "Movable",
+  "%1 to full": "%1 to full",
+  "Add to %1": "Add to %1",
+  "Already bound to: %1": "Already bound to: %1",
+  "Removed: %1": "Removed: %1",
+  "Invalid JSON format: %1": "Invalid JSON format: %1",
+  "Saved: %1": "Saved: %1"
 }

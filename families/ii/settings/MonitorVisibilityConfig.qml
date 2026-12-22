@@ -182,15 +182,8 @@ ContentPage {
         const outputs = NiriService.outputs ?? ({})
         const snapshot = {}
         for (const name of Object.keys(outputs)) {
-            const logical = outputs[name]?.logical
-            if (!logical)
-                continue
-            snapshot[name] = {
-                x: Number(logical.x ?? 0),
-                y: Number(logical.y ?? 0),
-                width: Math.max(1, Number(logical.width ?? 1920)),
-                height: Math.max(1, Number(logical.height ?? 1080))
-            }
+            if (outputs[name]?.logical)
+                snapshot[name] = outputRect(outputs[name])
         }
         monitorLayoutSnapshot = snapshot
         if (!monitorLayoutPreserveViewport || !monitorLayoutViewportBounds?.width)
@@ -212,14 +205,21 @@ ContentPage {
         const staged = monitorLayoutSnapshot?.[outputName]
         if (staged)
             return staged
-        const logical = NiriService.outputs?.[outputName]?.logical
-        if (!logical)
-            return { x: 0, y: 0, width: 1920, height: 1080 }
+        return outputRect(NiriService.outputs?.[outputName])
+    }
+
+    // Niri truncates IPC extents but rounds them for overlap checks in reposition_outputs.
+    function outputRect(output: var): var {
+        const logical = output?.logical ?? {}
+        const mode = output?.modes?.[output.current_mode]
+        const scale = Number(logical.scale)
+        const rotated = /^(flipped-?)?(90|270)$/i.test(String(logical.transform))
+        const useMode = mode?.width > 0 && mode.height > 0 && Number.isFinite(scale) && scale > 0
         return {
             x: Number(logical.x ?? 0),
             y: Number(logical.y ?? 0),
-            width: Math.max(1, Number(logical.width ?? 1920)),
-            height: Math.max(1, Number(logical.height ?? 1080))
+            width: Math.max(1, useMode ? Math.round((rotated ? mode.height : mode.width) / scale) : Number(logical.width ?? 1920)),
+            height: Math.max(1, useMode ? Math.round((rotated ? mode.width : mode.height) / scale) : Number(logical.height ?? 1080))
         }
     }
 
@@ -503,7 +503,7 @@ ContentPage {
             return Translation.tr("Saved outputs missing")
         if (selected.length === 1)
             return selected[0]
-        return selected.length + Translation.tr(" monitors")
+        return Translation.tr("%1 monitors").arg(selected.length)
     }
 
     function setSurfaceAll(path: string): void {
@@ -615,7 +615,7 @@ ContentPage {
 
                 StyledText {
                     Layout.fillWidth: true
-                    text: screenName || (Translation.tr("Monitor ") + (index + 1))
+                    text: screenName || Translation.tr("Monitor %1").arg(index + 1)
                     font.pixelSize: Appearance.font.pixelSize.normal
                     font.weight: Font.Medium
                     color: primary ? Appearance.colors.colOnPrimaryContainer : Appearance.colors.colOnLayer1
